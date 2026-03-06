@@ -85,13 +85,6 @@ def search_products(keyword: str):
         "total_matches": len(results)
     }
 
-
-# ⭐ Bonus Deals Endpoint
-@app.get("/products/deals")
-def get_deals():
-    cheapest = min(products, key=lambda p: p["price"])
-    expensive = max(products, key=lambda p: p["price"])
-
     return {
         "best_deal": cheapest,
         "premium_pick": expensive
